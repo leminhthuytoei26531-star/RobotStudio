@@ -1,0 +1,78 @@
+ABB RobotStudio RAPID 录屏抄录
+System1600 / T_ROB1 / Module1 / main
+
+以下按录屏中应用修改后的版本抄录，保留编辑器和虚拟示教器的行号。
+画面未显示第 1–34 行、第 105 行之后的内容、p10 至 p100 的具体坐标和姿态，以及 v_do0、v_do1 的控制器配置。
+第 37 行右侧被截断。第 104 行的关节目标在虚拟示教器上显示为 *，画面没有展开它的数值。
+
+ 35  PROC main()
+ 36      !Add your code here
+ 37      MoveAbsJ [[0,0,0,0,90,0],[9E+09,9E+09,9E+09,9E+09… [画面右侧截断]
+ 38      WHILE TRUE DO
+ 39          MoveJ p10,V7000,fine,tool0;
+ 40          !B1
+ 41          Set v_do0;
+ 42          WaitTime 0.2;
+ 43          MoveL p20,V7000,z1,tool0;
+ 44          !B1up
+ 45          MoveJ p30,V7000,z1,tool0;
+ 46          !B2up
+ 47          MoveL p40,V7000,fine,tool0;
+ 48          !B2
+ 49          Reset v_do0;
+ 50          WaitTime 0.2;
+ 51
+ 52          MoveJ p30,V7000,z1,tool0;
+ 53
+ 54          MoveJ p50,V7000,z1,tool0;
+ 55          !A1up
+ 56
+ 57          MoveL p60,V7000,fine,tool0;
+ 58          !A1
+ 59          Set v_do1;
+ 60          WaitTime 0.2;
+ 61          MoveL p70,V7000,z1,tool0;
+ 62          !A1up
+ 63          MoveJ p80,V7000,z1,tool0;
+ 64          !A2UP
+ 65          MoveL p90,V7000,fine,tool0;
+ 66          !A2
+ 67          Reset v_do1;
+ 68          WaitTime 0.2;
+ 69          MoveJ p100,V7000,z1,tool0;
+ 70          !WAIT
+ 71          !Stop;
+ 72
+ 73          MoveL p90,V7000,fine,tool0;
+ 74          !A2
+ 75          Set v_do1;
+ 76          WaitTime 0.2;
+ 77          MoveJ p80,V7000,z1,tool0;
+ 78          !A2UP
+ 79          MoveL p70,V7000,z1,tool0;
+ 80          !A1up
+ 81          MoveL p60,V7000,fine,tool0;
+ 82          !A1
+ 83          Reset v_do1;
+ 84          WaitTime 0.2;
+ 85          MoveJ p50,V7000,z1,tool0;
+ 86          !A1up
+ 87          !Stop;
+ 88
+ 89          MoveJ p50,V7000,z1,tool0;
+ 90          !A1up
+ 91          MoveL p40,V7000,fine,tool0;
+ 92          !B2
+ 93          Set v_do0;
+ 94          WaitTime 0.2;
+ 95          MoveJ p30,V7000,z1,tool0;
+ 96          !B2up
+ 97          MoveL p20,V7000,z1,tool0;
+ 98          !B1up
+ 99          MoveJ p10,V7000,fine,tool0;
+100          !B1
+101          Reset v_do0;
+102          WaitTime 0.2;
+103          !Stop;
+104          MoveAbsJ *\NoEOffs,V7000,z50,tool0;
+105          WaitTime 1;
